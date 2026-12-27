@@ -14,14 +14,14 @@ A fast, gallery-focused single-page e-commerce storefront for Deepak Kumar's **2
 Open [`src/App.jsx`](./src/App.jsx) and edit the **`CONFIG` object at the very top of the file**:
 
 - **`whatsappNumber`** → Set to `'7295988694'` (update anytime without `+91`).
-- **`upiId` & `upiPayeeName`** → Already pre-filled from your uploaded QR (`deepakanand215@okicici`, `Deepak Kumar`).
+- **`upiId` & `upiPayeeName`** → Already pre-filled from your uploaded slice QR (`7295988694@slc`, `Deepak Kumar`).
 - **`shippingFee`** → Currently `40` (₹40 flat courier). Set to `0` for Free Shipping.
 - **`variants`** → Currently **2027 Desk Calendar** (`₹280`, marked **Most Popular**).
 - **`email` & `instagramUrl`** → Pre-filled from your calendar cover (`deepakanand215@gmail.com`, `@_thedipakkr_`).
 
 ### Replacing Images
 All images live inside `public/images/`:
-- **UPI QR Code:** Replace `public/images/upi-qr.jpg`
+- **UPI QR Code:** Replace `public/images/upi-qr-slice.jpg`
 - **Calendar Pages (Full Res):** `public/images/calendar/page-01.webp` (Cover) through `page-13.webp` (December)
 - **Gallery Thumbnails:** `public/images/thumbs/page-01.webp` through `page-13.webp`
 - **Hero Backdrop:** `public/images/hero-bg.webp`

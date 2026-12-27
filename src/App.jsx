@@ -42,10 +42,10 @@ export const CONFIG = {
   heroDescription:
     'Twelve handpicked photographs from the high Himalayas, alpine meadows, starry Ladakh skies, and glowing Varanasi ghats — printed on archival 300 GSM matte art paper with 2027 Indian holidays marked.',
 
-  // Payment Details (from your uploaded UPI QR code)
+  // Payment Details (from your uploaded slice UPI QR code)
   upiPayeeName: 'Deepak Kumar',
-  upiId: 'deepakanand215@okicici',
-  qrImagePath: '/images/upi-qr.jpg', // Drop your replacement image in public/images/upi-qr.jpg
+  upiId: '7295988694@slc',
+  qrImagePath: '/images/upi-qr-slice.jpg', // Drop your replacement image in public/images/upi-qr-slice.jpg
 
   // Contact & Social Links
   whatsappNumber: '7295988694', // 10-digit WhatsApp number (without +91)
@@ -555,7 +555,7 @@ export default function App() {
                   alt="2027 Calendar Cover — Brahmatal, Uttarakhand"
                   width="894"
                   height="1258"
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="sync"
                   className="aspect-[894/1258] w-full rounded-[3px] object-cover"
                 />

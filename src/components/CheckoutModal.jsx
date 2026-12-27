@@ -172,7 +172,8 @@ export default function CheckoutModal({
     setTimeout(() => setCopiedUpi(false), 2200);
   };
 
-  const upiDeepLink = `upi://pay?pa=${encodeURIComponent(config.upiId)}&pn=${encodeURIComponent(
+  // Keep '@' unencoded in pa= so all Android/iOS UPI apps (slice, GPay, PhonePe, Paytm) parse it reliably
+  const upiDeepLink = `upi://pay?pa=${config.upiId.trim()}&pn=${encodeURIComponent(
     config.upiPayeeName || config.storeName
   )}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent('2027 Calendar Order')}`;
 
@@ -594,13 +595,20 @@ export default function CheckoutModal({
                         <QrCode className="mb-2 h-10 w-10 text-zinc-400" />
                         <p className="text-xs font-semibold">Add Your QR Image</p>
                         <p className="mt-1 text-[10px] text-zinc-500">
-                          Replace <code>public/images/upi-qr.jpg</code>
+                          Replace <code>public/images/upi-qr-slice.jpg</code>
                         </p>
                       </div>
                     )}
                   </div>
-                  <p className="mt-2 text-center text-[11px] text-[#9ca0a8]">
-                    Scan with GPay, PhonePe, Paytm or any UPI app
+                  <a
+                    href={config.qrImagePath}
+                    download="Deepak-Kumar-UPI-QR.jpg"
+                    className="mt-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#e5a952] transition hover:bg-white/10"
+                  >
+                    Save QR Image
+                  </a>
+                  <p className="mt-1.5 text-center text-[11px] text-[#9ca0a8]">
+                    Scan with slice, GPay, PhonePe, Paytm or any UPI app
                   </p>
                 </div>
 
@@ -657,7 +665,7 @@ export default function CheckoutModal({
                       Pay {formatPrice(total)} via UPI App
                     </a>
                     <p className="mt-1.5 text-center text-[11px] text-[#9ca0a8]">
-                      Opens GPay / PhonePe / Paytm on mobile with amount pre-filled
+                      Opens slice / GPay / PhonePe / Paytm with amount pre-filled. If a UPI app blocks direct links, save the QR or copy the UPI ID above.
                     </p>
                   </div>
                 </div>
