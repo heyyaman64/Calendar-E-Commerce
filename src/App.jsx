@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ShoppingBag,
   ArrowDown,
@@ -21,11 +21,13 @@ import {
   RefreshCw,
   Plus,
 } from 'lucide-react';
-import CartDrawer from './components/CartDrawer.jsx';
-import CheckoutModal from './components/CheckoutModal.jsx';
-import GalleryLightbox from './components/GalleryLightbox.jsx';
 import ProductVisual from './components/ProductVisual.jsx';
 import Toast from './components/Toast.jsx';
+
+// Lazy-load interactive modals so initial link load stays ultra fast
+const CartDrawer = lazy(() => import('./components/CartDrawer.jsx'));
+const CheckoutModal = lazy(() => import('./components/CheckoutModal.jsx'));
+const GalleryLightbox = lazy(() => import('./components/GalleryLightbox.jsx'));
 
 /* ==========================================================================
    EDITABLE STORE CONFIGURATION — Update everything here in seconds!
@@ -56,9 +58,9 @@ export const CONFIG = {
   shippingFee: 40, // Flat pan-India courier/shipping fee (set to 0 for Free Shipping)
   dispatchTime: '3–5 business days',
 
-  // Hero Visual Assets
-  heroCoverImage: '/images/hero-cover.jpg',
-  milkyWayBackdrop: '/images/milky-way-bg.jpg',
+  // Hero Visual Assets (optimized WebP for instant load)
+  heroCoverImage: '/images/hero-bg.webp',
+  milkyWayBackdrop: '/images/milky-way-bg.webp',
 
   // Calendar Variants (Always available to order — no stock tracking)
   variants: [
@@ -77,10 +79,10 @@ export const CONFIG = {
         'Matte black twin-loop wire-O spiral binding',
         '2027 Indian national holidays & festivals marked',
       ],
-      thumb: '/images/thumbs/page-01.jpg',
-      previewMain: '/images/calendar/page-01.jpg',
-      previewSecondary: '/images/calendar/page-09.jpg',
-      previewTertiary: '/images/calendar/page-11.jpg',
+      thumb: '/images/thumbs/page-01.webp',
+      previewMain: '/images/calendar/page-01.webp',
+      previewSecondary: '/images/thumbs/page-09.webp',
+      previewTertiary: '/images/thumbs/page-11.webp',
     },
   ],
 
@@ -131,8 +133,8 @@ export const CONFIG = {
       shortLabel: 'Cover',
       label: '2027 Cover Edition',
       location: 'Brahmatal, Uttarakhand',
-      image: '/images/calendar/page-01.jpg',
-      thumb: '/images/thumbs/page-01.jpg',
+      image: '/images/calendar/page-01.webp',
+      thumb: '/images/thumbs/page-01.webp',
       note: 'Prayer flags and alpine cairn overlooking golden Himalayan sunrise peaks.',
     },
     {
@@ -140,8 +142,8 @@ export const CONFIG = {
       shortLabel: 'Jan',
       label: 'January 2027',
       location: 'Gulmarg, Kashmir',
-      image: '/images/calendar/page-02.jpg',
-      thumb: '/images/thumbs/page-02.jpg',
+      image: '/images/calendar/page-02.webp',
+      thumb: '/images/thumbs/page-02.webp',
       note: 'Fresh powder and quiet winter stillness through snow-laden pine ridges.',
     },
     {
@@ -149,8 +151,8 @@ export const CONFIG = {
       shortLabel: 'Feb',
       label: 'February 2027',
       location: 'Sar Pass, Himachal Pradesh',
-      image: '/images/calendar/page-03.jpg',
-      thumb: '/images/thumbs/page-03.jpg',
+      image: '/images/calendar/page-03.webp',
+      thumb: '/images/thumbs/page-03.webp',
       note: 'A single line of footprints climbing into cobalt high-altitude skies.',
     },
     {
@@ -158,8 +160,8 @@ export const CONFIG = {
       shortLabel: 'Mar',
       label: 'March 2027',
       location: 'Valley of Flowers, Uttarakhand',
-      image: '/images/calendar/page-04.jpg',
-      thumb: '/images/thumbs/page-04.jpg',
+      image: '/images/calendar/page-04.webp',
+      thumb: '/images/thumbs/page-04.webp',
       note: 'Wild pink alpine blossoms emerging softly from drifting mountain mist.',
     },
     {
@@ -167,8 +169,8 @@ export const CONFIG = {
       shortLabel: 'Apr',
       label: 'April 2027',
       location: 'Spiti Valley, Himachal Pradesh',
-      image: '/images/calendar/page-05.jpg',
-      thumb: '/images/thumbs/page-05.jpg',
+      image: '/images/calendar/page-05.webp',
+      thumb: '/images/thumbs/page-05.webp',
       note: 'Sunlit mountain slopes carved over mossy boulders and crisp Himalayan air.',
     },
     {
@@ -176,8 +178,8 @@ export const CONFIG = {
       shortLabel: 'May',
       label: 'May 2027',
       location: 'Alpine Meadow, Uttarakhand',
-      image: '/images/calendar/page-06.jpg',
-      thumb: '/images/thumbs/page-06.jpg',
+      image: '/images/calendar/page-06.webp',
+      thumb: '/images/thumbs/page-06.webp',
       note: 'A solitary red jacket tracing scale against emerald valley walls.',
     },
     {
@@ -185,8 +187,8 @@ export const CONFIG = {
       shortLabel: 'Jun',
       label: 'June 2027',
       location: 'Friendship Peak, Himachal Pradesh',
-      image: '/images/calendar/page-07.jpg',
-      thumb: '/images/thumbs/page-07.jpg',
+      image: '/images/calendar/page-07.webp',
+      thumb: '/images/thumbs/page-07.webp',
       note: 'Base camp tent catching first golden light beneath sweeping cloud banks.',
     },
     {
@@ -194,8 +196,8 @@ export const CONFIG = {
       shortLabel: 'Jul',
       label: 'July 2027',
       location: 'Hampta Pass, Himachal Pradesh',
-      image: '/images/calendar/page-08.jpg',
-      thumb: '/images/thumbs/page-08.jpg',
+      image: '/images/calendar/page-08.webp',
+      thumb: '/images/thumbs/page-08.webp',
       note: 'A crimson ridge tent pitched against moody monsoon-blue granite walls.',
     },
     {
@@ -203,8 +205,8 @@ export const CONFIG = {
       shortLabel: 'Aug',
       label: 'August 2027',
       location: 'Ladakh',
-      image: '/images/calendar/page-09.jpg',
-      thumb: '/images/thumbs/page-09.jpg',
+      image: '/images/calendar/page-09.webp',
+      thumb: '/images/thumbs/page-09.webp',
       note: 'The Milky Way core rising cleanly over golden moonlit Himalayan peaks.',
     },
     {
@@ -212,8 +214,8 @@ export const CONFIG = {
       shortLabel: 'Sep',
       label: 'September 2027',
       location: 'Kedar Tal, Uttarakhand',
-      image: '/images/calendar/page-10.jpg',
-      thumb: '/images/thumbs/page-10.jpg',
+      image: '/images/calendar/page-10.webp',
+      thumb: '/images/thumbs/page-10.webp',
       note: 'Turquoise glacial melt resting silently beneath towering snow ridges.',
     },
     {
@@ -221,8 +223,8 @@ export const CONFIG = {
       shortLabel: 'Oct',
       label: 'October 2027',
       location: 'Varanasi, Uttar Pradesh',
-      image: '/images/calendar/page-11.jpg',
-      thumb: '/images/thumbs/page-11.jpg',
+      image: '/images/calendar/page-11.webp',
+      thumb: '/images/thumbs/page-11.webp',
       note: 'Festive fireworks reflecting golden embers across the glowing Ganga ghats.',
     },
     {
@@ -230,8 +232,8 @@ export const CONFIG = {
       shortLabel: 'Nov',
       label: 'November 2027',
       location: 'Glacier Ridge, Uttarakhand',
-      image: '/images/calendar/page-12.jpg',
-      thumb: '/images/thumbs/page-12.jpg',
+      image: '/images/calendar/page-12.webp',
+      thumb: '/images/thumbs/page-12.webp',
       note: 'Textured glacial moraine bathed in crisp late-autumn afternoon light.',
     },
     {
@@ -239,8 +241,8 @@ export const CONFIG = {
       shortLabel: 'Dec',
       label: 'December 2027',
       location: 'Himachal Pradesh',
-      image: '/images/calendar/page-13.jpg',
-      thumb: '/images/thumbs/page-13.jpg',
+      image: '/images/calendar/page-13.webp',
+      thumb: '/images/thumbs/page-13.webp',
       note: 'Warmly lit snow camp tents glowing under a crisp starry winter sky.',
     },
   ],
@@ -434,13 +436,14 @@ export default function App() {
             HERO SECTION
             ================================================================ */}
         <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 lg:py-28">
-          {/* Atmospheric Blurred Background */}
+          {/* Pre-blurred Tiny Hero Background (2.5 KB — zero GPU blur cost) */}
           <div className="pointer-events-none absolute inset-0">
             <img
               src={CONFIG.heroCoverImage}
               alt=""
               aria-hidden="true"
-              className="h-full w-full scale-110 object-cover object-center opacity-25 blur-2xl"
+              decoding="async"
+              className="h-full w-full scale-105 object-cover object-center opacity-30"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0b0c0e]/75 via-[#0b0c0e]/75 to-[#0b0c0e]" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(229,169,82,0.14),transparent_55%)]" />
@@ -505,7 +508,7 @@ export default function App() {
               {/* Soft glow */}
               <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#e5a952]/18 blur-3xl sm:h-72 sm:w-72" />
 
-              {/* Peeking left sheet (August Milky Way) */}
+              {/* Peeking left sheet (August Milky Way — fast thumb) */}
               <button
                 type="button"
                 onClick={() => setLightboxIndex(8)}
@@ -513,13 +516,17 @@ export default function App() {
                 className="absolute hidden h-[270px] w-[192px] -translate-x-28 translate-y-4 -rotate-6 overflow-hidden rounded-md bg-white p-1.5 opacity-80 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/15 transition duration-500 hover:-translate-x-32 hover:opacity-100 sm:block xl:h-[310px] xl:w-[220px] xl:-translate-x-32"
               >
                 <img
-                  src="/images/calendar/page-09.jpg"
+                  src="/images/thumbs/page-09.webp"
                   alt="August 2027 — Ladakh Milky Way"
+                  width="341"
+                  height="480"
+                  decoding="async"
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </button>
 
-              {/* Peeking right sheet (October Varanasi) */}
+              {/* Peeking right sheet (October Varanasi — fast thumb) */}
               <button
                 type="button"
                 onClick={() => setLightboxIndex(10)}
@@ -527,13 +534,17 @@ export default function App() {
                 className="absolute hidden h-[270px] w-[192px] translate-x-28 translate-y-4 rotate-6 overflow-hidden rounded-md bg-white p-1.5 opacity-80 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/15 transition duration-500 hover:translate-x-32 hover:opacity-100 sm:block xl:h-[310px] xl:w-[220px] xl:translate-x-32"
               >
                 <img
-                  src="/images/calendar/page-11.jpg"
+                  src="/images/thumbs/page-11.webp"
                   alt="October 2027 — Varanasi"
+                  width="341"
+                  height="480"
+                  decoding="async"
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </button>
 
-              {/* Center Primary 2027 Cover */}
+              {/* Center Primary 2027 Cover (LCP image — high priority) */}
               <button
                 type="button"
                 onClick={() => setLightboxIndex(0)}
@@ -542,6 +553,10 @@ export default function App() {
                 <img
                   src={CONFIG.galleryPages[0].image}
                   alt="2027 Calendar Cover — Brahmatal, Uttarakhand"
+                  width="894"
+                  height="1258"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="aspect-[894/1258] w-full rounded-[3px] object-cover"
                 />
                 <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-center gap-1.5 rounded-full bg-black/70 px-3.5 py-1.5 text-[11px] font-medium text-[#f5f3ee] opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
@@ -556,7 +571,7 @@ export default function App() {
         {/* ================================================================
             INTERACTIVE PREVIEW GALLERY (Carousel + Clickable Grid)
             ================================================================ */}
-        <section id="gallery" className="relative border-t border-white/10 py-20 sm:py-24">
+        <section id="gallery" className="defer-section relative border-t border-white/10 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -612,6 +627,8 @@ export default function App() {
                     key={activePage.image}
                     src={activePage.image}
                     alt={`${activePage.label} — ${activePage.location}`}
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-[410px] w-auto max-w-full rounded-[2px] object-contain animate-fade-in sm:max-h-[490px]"
                   />
                   <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 text-[11px] font-medium text-[#f5f3ee] backdrop-blur-md transition group-hover:bg-[#e5a952] group-hover:text-[#0b0c0e]">
@@ -703,6 +720,7 @@ export default function App() {
                         alt={`${page.label} — ${page.location}`}
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                         loading="lazy"
+                        decoding="async"
                       />
                       <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition group-hover:bg-black/35 group-hover:opacity-100">
                         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-[#e5a952] backdrop-blur-sm">
@@ -726,7 +744,7 @@ export default function App() {
             ================================================================ */}
         <section
           id="editions"
-          className="relative overflow-hidden border-t border-white/10 py-20 sm:py-24"
+          className="defer-section relative overflow-hidden border-t border-white/10 py-20 sm:py-24"
         >
           {/* Subtle atmospheric Milky Way glow */}
           <div className="pointer-events-none absolute inset-0">
@@ -734,6 +752,8 @@ export default function App() {
               src={CONFIG.milkyWayBackdrop}
               alt=""
               aria-hidden="true"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover opacity-[0.07]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0b0c0e] via-transparent to-[#0b0c0e]" />
@@ -887,7 +907,7 @@ export default function App() {
         {/* ================================================================
             PRODUCT SPECIFICATIONS SECTION
             ================================================================ */}
-        <section id="specs" className="border-t border-white/10 py-20 sm:py-24">
+        <section id="specs" className="defer-section border-t border-white/10 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#e5a952]">
@@ -926,7 +946,7 @@ export default function App() {
       {/* ================================================================
           FOOTER
           ================================================================ */}
-      <footer id="contact" className="border-t border-white/10 bg-[#08090b] py-14 sm:py-16">
+      <footer id="contact" className="defer-section border-t border-white/10 bg-[#08090b] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
             {/* Brand */}
@@ -1042,45 +1062,53 @@ export default function App() {
       )}
 
       {/* ================================================================
-          MODALS / DRAWERS / TOAST
+          LAZY-LOADED MODALS / DRAWERS / TOAST
           ================================================================ */}
-      <GalleryLightbox
-        pages={CONFIG.galleryPages}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={(idx) => setLightboxIndex(idx)}
-        onOrderClick={() => scrollToSection('editions')}
-      />
+      <Suspense fallback={null}>
+        {lightboxIndex !== null && (
+          <GalleryLightbox
+            pages={CONFIG.galleryPages}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onChangeIndex={(idx) => setLightboxIndex(idx)}
+            onOrderClick={() => scrollToSection('editions')}
+          />
+        )}
 
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cartItems={cartItems}
-        subtotal={subtotal}
-        shippingFee={shippingFee}
-        total={total}
-        formatPrice={formatPrice}
-        onUpdateQty={updateQuantity}
-        onRemove={removeFromCart}
-        onCheckout={() => {
-          setIsCartOpen(false);
-          setIsCheckoutOpen(true);
-        }}
-        dispatchTime={CONFIG.dispatchTime}
-      />
+        {isCartOpen && (
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            cartItems={cartItems}
+            subtotal={subtotal}
+            shippingFee={shippingFee}
+            total={total}
+            formatPrice={formatPrice}
+            onUpdateQty={updateQuantity}
+            onRemove={removeFromCart}
+            onCheckout={() => {
+              setIsCartOpen(false);
+              setIsCheckoutOpen(true);
+            }}
+            dispatchTime={CONFIG.dispatchTime}
+          />
+        )}
 
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        config={CONFIG}
-        cartItems={cartItems}
-        subtotal={subtotal}
-        shippingFee={shippingFee}
-        total={total}
-        formatPrice={formatPrice}
-        onOrderComplete={() => setCart([])}
-        onShowToast={showToast}
-      />
+        {isCheckoutOpen && (
+          <CheckoutModal
+            isOpen={isCheckoutOpen}
+            onClose={() => setIsCheckoutOpen(false)}
+            config={CONFIG}
+            cartItems={cartItems}
+            subtotal={subtotal}
+            shippingFee={shippingFee}
+            total={total}
+            formatPrice={formatPrice}
+            onOrderComplete={() => setCart([])}
+            onShowToast={showToast}
+          />
+        )}
+      </Suspense>
 
       <Toast toast={toast} />
     </div>

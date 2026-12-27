@@ -36,6 +36,7 @@ export default function ProductVisual({
                   alt="August 2027 inside preview"
                   className="h-full w-full object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="absolute h-60 w-44 translate-x-20 translate-y-2 rotate-6 overflow-hidden rounded-[3px] bg-white p-[3px] opacity-70 shadow-2xl ring-1 ring-white/15 sm:h-72 sm:w-52 sm:translate-x-24">
@@ -44,6 +45,7 @@ export default function ProductVisual({
                   alt="October 2027 inside preview"
                   className="h-full w-full object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </>
@@ -72,6 +74,7 @@ export default function ProductVisual({
                 alt="2027 Desk Calendar"
                 className="h-full w-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             {/* Dark Easel Base Strip */}

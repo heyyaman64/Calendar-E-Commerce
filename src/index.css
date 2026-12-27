@@ -27,6 +27,12 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
+/* Defer layout/paint of below-the-fold sections for faster first paint */
+.defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
 /* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
