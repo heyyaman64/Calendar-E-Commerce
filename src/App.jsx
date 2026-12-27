@@ -42,10 +42,10 @@ export const CONFIG = {
   heroDescription:
     'Twelve handpicked photographs from the high Himalayas, alpine meadows, starry Ladakh skies, and glowing Varanasi ghats — printed on archival 300 GSM matte art paper with 2027 Indian holidays marked.',
 
-  // Payment Details (from your uploaded slice UPI QR code)
+  // Payment Details (from your uploaded UPI QR code)
   upiPayeeName: 'Deepak Kumar',
   upiId: '7295988694@slc',
-  qrImagePath: '/images/upi-qr-slice.jpg', // Drop your replacement image in public/images/upi-qr-slice.jpg
+  qrImagePath: '/images/upi-qr-clean.jpg', // Drop your replacement image in public/images/upi-qr-clean.jpg
 
   // Contact & Social Links
   whatsappNumber: '7295988694', // 10-digit WhatsApp number (without +91)

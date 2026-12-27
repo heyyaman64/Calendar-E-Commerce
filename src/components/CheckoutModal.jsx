@@ -595,7 +595,7 @@ export default function CheckoutModal({
                         <QrCode className="mb-2 h-10 w-10 text-zinc-400" />
                         <p className="text-xs font-semibold">Add Your QR Image</p>
                         <p className="mt-1 text-[10px] text-zinc-500">
-                          Replace <code>public/images/upi-qr-slice.jpg</code>
+                          Replace <code>public/images/upi-qr-clean.jpg</code>
                         </p>
                       </div>
                     )}
@@ -608,7 +608,7 @@ export default function CheckoutModal({
                     Save QR Image
                   </a>
                   <p className="mt-1.5 text-center text-[11px] text-[#9ca0a8]">
-                    Scan with slice, GPay, PhonePe, Paytm or any UPI app
+                    Scan with GPay, PhonePe, Paytm or any UPI app
                   </p>
                 </div>
 
@@ -665,7 +665,7 @@ export default function CheckoutModal({
                       Pay {formatPrice(total)} via UPI App
                     </a>
                     <p className="mt-1.5 text-center text-[11px] text-[#9ca0a8]">
-                      Opens slice / GPay / PhonePe / Paytm with amount pre-filled. If a UPI app blocks direct links, save the QR or copy the UPI ID above.
+                      Opens GPay / PhonePe / Paytm with amount pre-filled. If a UPI app blocks direct links, save the QR or copy the UPI ID above.
                     </p>
                   </div>
                 </div>
