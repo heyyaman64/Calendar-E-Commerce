@@ -53,7 +53,7 @@ export const CONFIG = {
 
   // Pricing & Shipping (INR)
   currency: '₹',
-  shippingFee: 79, // Flat pan-India shipping fee (set to 0 for Free Shipping)
+  shippingFee: 40, // Flat pan-India courier/shipping fee (set to 0 for Free Shipping)
   dispatchTime: '3–5 business days',
 
   // Hero Visual Assets
@@ -64,59 +64,18 @@ export const CONFIG = {
   variants: [
     {
       id: 'desk',
-      name: 'Desk Calendar',
-      price: 499,
+      name: '2027 Desk Calendar',
+      price: 280,
       size: 'A5 Portrait (6 × 8.5 in) · Easel Stand',
-      badge: 'Compact',
-      highlight: false,
-      description:
-        'A crisp wire-O bound tabletop calendar built on a sturdy stand — crafted to keep your workspace inspired all year.',
-      features: [
-        '300 GSM matte art paper (13 sheets)',
-        'Sturdy dark tabletop easel stand',
-        'Black wire-O spiral binding',
-        '2027 Indian holidays & festivals marked',
-      ],
-      thumb: '/images/thumbs/page-01.jpg',
-      previewMain: '/images/calendar/page-01.jpg',
-      previewSecondary: '/images/calendar/page-09.jpg',
-      previewTertiary: '/images/calendar/page-11.jpg',
-    },
-    {
-      id: 'wall',
-      name: 'Wall Calendar',
-      price: 799,
-      size: 'A3 Portrait (11.7 × 16.5 in) · Hanging Loop',
       badge: 'Most Popular',
       highlight: true,
       description:
-        'Large-format exhibition prints designed to anchor your studio, living room, or bedroom wall month after month.',
+        'A crisp wire-O bound tabletop calendar mounted on a sturdy dark easel stand — crafted to keep your workspace inspired through all 12 months of 2027.',
       features: [
-        'Thick 300 GSM matte art paper (13 sheets)',
-        'Matte black wire-O binding with hanger loop',
-        'Gallery-grade color accuracy & sharp detail',
-        '2027 Indian holidays & festivals marked',
-      ],
-      thumb: '/images/thumbs/page-01.jpg',
-      previewMain: '/images/calendar/page-01.jpg',
-      previewSecondary: '/images/calendar/page-09.jpg',
-      previewTertiary: '/images/calendar/page-11.jpg',
-    },
-    {
-      id: 'bundle',
-      name: "Collector's Bundle",
-      price: 1199,
-      compareAt: 1298,
-      size: '1 × A3 Wall + 1 × A5 Desk Calendar',
-      badge: 'Best Value · Save ₹99',
-      highlight: false,
-      description:
-        'Own both editions together — hang the full-size A3 series on your wall and keep the A5 companion on your desk or gift one.',
-      features: [
-        'Includes both Wall (A3) & Desk (A5) editions',
-        '300 GSM matte finish on all 26 sheets',
-        'Double-protected rigid flat gift mailer',
-        'Save ₹99 vs. buying individually',
+        '300 GSM matte art paper (13 sheets: Cover + Jan–Dec)',
+        'Sturdy dark tabletop easel stand included',
+        'Matte black twin-loop wire-O spiral binding',
+        '2027 Indian national holidays & festivals marked',
       ],
       thumb: '/images/thumbs/page-01.jpg',
       previewMain: '/images/calendar/page-01.jpg',
@@ -136,14 +95,14 @@ export const CONFIG = {
     {
       icon: 'dimensions',
       label: 'Dimensions',
-      value: 'A5 Desk · A3 Wall',
-      detail: 'Desk: 6 × 8.5 in upright · Wall: 11.7 × 16.5 in vertical gallery print.',
+      value: 'A5 Portrait (6 × 8.5 in)',
+      detail: 'Compact upright tabletop size crafted for work desks, studios, and bedside shelves.',
     },
     {
       icon: 'binding',
       label: 'Binding Type',
-      value: 'Wire-O Spiral Binding',
-      detail: 'Matte black twin-loop wire with reinforced hanger loop (Wall) or easel stand (Desk).',
+      value: 'Wire-O + Easel Stand',
+      detail: 'Matte black twin-loop spiral wire mounted on a sturdy dark tabletop stand.',
     },
     {
       icon: 'dispatch',
@@ -443,7 +402,7 @@ export default function App() {
               Preview Gallery
             </a>
             <a href="#editions" className="transition hover:text-[#f5f3ee]">
-              Editions
+              Desk Calendar
             </a>
             <a href="#specs" className="transition hover:text-[#f5f3ee]">
               Specs
@@ -511,7 +470,7 @@ export default function App() {
                   onClick={() => scrollToSection('editions')}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e5a952] px-7 py-3.5 text-sm font-semibold text-[#0b0c0e] shadow-[0_12px_36px_rgba(229,169,82,0.28)] transition hover:bg-[#efc072] active:scale-[0.98] sm:w-auto"
                 >
-                  Buy Now — From {formatPrice(startingPrice)}
+                  Buy Now — {formatPrice(startingPrice)}
                   <ArrowDown className="h-4 w-4" />
                 </button>
 
@@ -783,131 +742,114 @@ export default function App() {
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#e5a952]">
-                Choose Your Format
+                Limited Gallery Print
               </p>
               <h2 className="mt-2 font-display text-4xl font-medium tracking-tight text-[#f5f3ee] sm:text-5xl">
-                2027 Calendar Editions
+                2027 Desk Calendar
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#9ca0a8] sm:text-base">
-                Every edition is printed to order on archival 300 GSM matte art paper and ships
-                pan-India with flat {CONFIG.shippingFee === 0 ? 'free' : formatPrice(CONFIG.shippingFee)}{' '}
-                shipping. Always available to order.
+                Printed to order on archival 300 GSM matte art paper and shipped pan-India with flat{' '}
+                {CONFIG.shippingFee === 0 ? 'free' : formatPrice(CONFIG.shippingFee)} courier.
+                Always available to order.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {CONFIG.variants.map((variant, idx) => {
-                const isAdded = justAddedId === variant.id;
-                const spanTablet = idx === CONFIG.variants.length - 1 ? 'md:col-span-2 lg:col-span-1' : '';
-                return (
-                  <article
-                    key={variant.id}
-                    className={`group relative flex flex-col rounded-3xl border p-5 transition duration-300 hover:-translate-y-1 sm:p-6 ${spanTablet} ${
-                      variant.highlight
-                        ? 'border-[#e5a952]/55 bg-gradient-to-b from-[#1a1815] to-[#121419] shadow-[0_24px_60px_rgba(229,169,82,0.12)]'
-                        : 'border-white/10 bg-[#121419] hover:border-white/25'
-                    }`}
-                  >
-                    {/* Badge */}
-                    <div className="mb-4 flex items-center justify-between gap-2">
-                      <span
-                        className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${
-                          variant.highlight
-                            ? 'bg-[#e5a952] text-[#0b0c0e]'
-                            : variant.compareAt
-                              ? 'bg-[#e5a952]/15 text-[#e5a952] border border-[#e5a952]/30'
-                              : 'bg-white/8 text-[#c9cbd1]'
-                        }`}
-                      >
-                        {variant.badge}
-                      </span>
-                      <span className="text-[11px] font-medium text-emerald-400/90">
-                        Available Now
-                      </span>
-                    </div>
-
-                    {/* Visual Mockup */}
+            {(() => {
+              const variant = CONFIG.variants[0];
+              const isAdded = justAddedId === variant.id;
+              return (
+                <article className="group relative mx-auto mt-12 grid max-w-5xl items-center gap-8 overflow-hidden rounded-3xl border border-[#e5a952]/50 bg-gradient-to-br from-[#1b1814] via-[#13151b] to-[#101217] p-5 shadow-[0_30px_90px_rgba(229,169,82,0.12)] sm:p-8 lg:grid-cols-[1fr_1.08fr] lg:gap-10 lg:p-10">
+                  {/* Left: Flagship Desk Calendar Visual */}
+                  <div className="w-full">
                     <ProductVisual
                       variantId={variant.id}
                       coverImage={variant.previewMain}
                       secondaryImage={variant.previewSecondary}
                       tertiaryImage={variant.previewTertiary}
+                      featured
                     />
+                  </div>
 
-                    {/* Details */}
-                    <div className="mt-5 flex flex-1 flex-col">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="font-display text-3xl font-medium text-[#f5f3ee]">
-                            {variant.name}
-                          </h3>
-                          <p className="mt-0.5 text-xs text-[#9ca0a8]">{variant.size}</p>
-                        </div>
-                        <div className="text-right">
-                          <p className="text-2xl font-bold tabular-nums text-[#e5a952]">
-                            {formatPrice(variant.price)}
-                          </p>
-                          {variant.compareAt && (
-                            <p className="text-xs text-[#7c8089] line-through tabular-nums">
-                              {formatPrice(variant.compareAt)}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <p className="mt-3 text-sm leading-relaxed text-[#a8abb3]">
-                        {variant.description}
-                      </p>
-
-                      <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-[#d4d6dc]">
-                        {variant.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2.5">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#e5a952]" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Action Buttons */}
-                      <div className="mt-6 flex gap-2.5 pt-2">
-                        <button
-                          type="button"
-                          onClick={() => addToCart(variant, false)}
-                          className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-3 text-sm font-semibold transition ${
-                            isAdded
-                              ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                              : 'border-white/15 bg-white/5 text-[#f5f3ee] hover:border-[#e5a952]/60 hover:bg-white/10'
-                          }`}
-                        >
-                          {isAdded ? (
-                            <>
-                              <Check className="h-4 w-4" />
-                              Added
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="h-4 w-4" />
-                              Add to Cart
-                            </>
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => addToCart(variant, true)}
-                          className={`whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold transition ${
-                            variant.highlight
-                              ? 'bg-[#e5a952] text-[#0b0c0e] hover:bg-[#efc072]'
-                              : 'bg-[#f5f3ee] text-[#0b0c0e] hover:bg-white'
-                          }`}
-                        >
-                          Buy Now
-                        </button>
-                      </div>
+                  {/* Right: Product Info & Actions */}
+                  <div className="flex flex-col">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e5a952] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0c0e] shadow-lg shadow-[#e5a952]/20">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        {variant.badge}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        Available Now
+                      </span>
                     </div>
-                  </article>
-                );
-              })}
-            </div>
+
+                    <h3 className="mt-4 font-display text-4xl font-medium text-[#f5f3ee] sm:text-5xl">
+                      {variant.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#9ca0a8]">{variant.size}</p>
+
+                    <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-y border-white/10 py-4">
+                      <span className="text-4xl font-bold tabular-nums text-[#e5a952]">
+                        {formatPrice(variant.price)}
+                      </span>
+                      <span className="text-xs font-medium text-[#9ca0a8]">
+                        + {CONFIG.shippingFee === 0 ? 'Free' : formatPrice(CONFIG.shippingFee)}{' '}
+                        pan-India courier (Total{' '}
+                        <strong className="tabular-nums text-[#f5f3ee]">
+                          {formatPrice(variant.price + CONFIG.shippingFee)}
+                        </strong>
+                        )
+                      </span>
+                    </div>
+
+                    <p className="mt-5 text-sm leading-relaxed text-[#b2b5bd] sm:text-base">
+                      {variant.description}
+                    </p>
+
+                    <ul className="mt-5 space-y-2.5 text-sm text-[#d9dbe0]">
+                      {variant.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#e5a952]" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                      <button
+                        type="button"
+                        onClick={() => addToCart(variant, false)}
+                        className={`flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-6 py-3.5 text-sm font-semibold transition ${
+                          isAdded
+                            ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                            : 'border-white/15 bg-white/5 text-[#f5f3ee] hover:border-[#e5a952]/60 hover:bg-white/10'
+                        }`}
+                      >
+                        {isAdded ? (
+                          <>
+                            <Check className="h-4 w-4" />
+                            Added to Cart
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="h-4 w-4" />
+                            Add to Cart
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addToCart(variant, true)}
+                        className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e5a952] px-6 py-3.5 text-sm font-bold text-[#0b0c0e] shadow-lg shadow-[#e5a952]/20 transition hover:bg-[#efc072] active:scale-[0.99]"
+                      >
+                        <ShoppingBag className="h-4 w-4" />
+                        Buy Now — {formatPrice(variant.price)}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })()}
 
             {/* Simple Order Flow Steps Strip */}
             <div className="mt-14 grid gap-4 rounded-3xl border border-white/10 bg-[#121419]/90 p-6 sm:grid-cols-3 sm:gap-6 sm:p-8">

@@ -79,14 +79,14 @@ export default function CartDrawer({
               </div>
               <p className="font-display text-2xl text-[#f5f3ee]">Your cart is empty</p>
               <p className="mt-1.5 max-w-xs text-sm text-[#9ca0a8]">
-                Choose your 2027 Desk Calendar, Wall Calendar, or the Collector&apos;s Bundle.
+                Add the 2027 Desk Calendar to your cart and order in seconds.
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 className="mt-6 rounded-full bg-[#e5a952] px-6 py-2.5 text-sm font-semibold text-[#0b0c0e] transition hover:bg-[#efc072]"
               >
-                Browse Editions
+                View Desk Calendar
               </button>
             </div>
           ) : (

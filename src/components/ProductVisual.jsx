@@ -4,36 +4,87 @@ import React from 'react';
  * Pure CSS + real calendar page mockup visuals for each variant.
  * Zero stock/AI clutter — buyers see the actual 2027 calendar art.
  */
-export default function ProductVisual({ variantId, coverImage, secondaryImage, tertiaryImage }) {
+export default function ProductVisual({
+  variantId,
+  coverImage,
+  secondaryImage,
+  tertiaryImage,
+  featured = false,
+}) {
   if (variantId === 'desk') {
     return (
-      <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#1a1d24] to-[#0f1115] p-6">
-        <div className="pointer-events-none absolute inset-x-10 bottom-4 h-6 rounded-full bg-black/70 blur-xl" />
+      <div
+        className={`relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#1e1f26] via-[#13151b] to-[#0e1014] p-6 ring-1 ring-white/10 ${
+          featured ? 'h-[360px] sm:h-[430px]' : 'h-64'
+        }`}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(229,169,82,0.16),transparent_65%)]" />
+        <div className="pointer-events-none absolute inset-x-10 bottom-6 h-8 rounded-full bg-black/75 blur-xl" />
+
         {/* Desk Easel Tent Mockup */}
-        <div className="relative flex flex-col items-center transition duration-500 group-hover:-translate-y-1">
-          {/* Wire-O rings */}
-          <div className="z-10 -mb-2 flex gap-2.5">
-            {Array.from({ length: 7 }).map((_, i) => (
-              <span
-                key={i}
-                className="h-3.5 w-1.5 rounded-full border border-zinc-400/70 bg-gradient-to-b from-zinc-200 to-zinc-600 shadow-sm"
+        <div
+          className={`relative flex items-center justify-center transition duration-500 group-hover:-translate-y-1.5 ${
+            featured ? 'scale-[0.82] sm:scale-100' : ''
+          }`}
+        >
+          {/* Peeking inside month cards for depth on featured spotlight */}
+          {featured && (
+            <>
+              <div className="absolute h-60 w-44 -translate-x-20 translate-y-2 -rotate-6 overflow-hidden rounded-[3px] bg-white p-[3px] opacity-70 shadow-2xl ring-1 ring-white/15 sm:h-72 sm:w-52 sm:-translate-x-24">
+                <img
+                  src={secondaryImage}
+                  alt="August 2027 inside preview"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="absolute h-60 w-44 translate-x-20 translate-y-2 rotate-6 overflow-hidden rounded-[3px] bg-white p-[3px] opacity-70 shadow-2xl ring-1 ring-white/15 sm:h-72 sm:w-52 sm:translate-x-24">
+                <img
+                  src={tertiaryImage}
+                  alt="October 2027 inside preview"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </>
+          )}
+
+          <div className="relative z-10 flex flex-col items-center">
+            {/* Wire-O rings */}
+            <div className={`z-10 -mb-2 flex ${featured ? 'gap-3 sm:gap-3.5' : 'gap-2.5'}`}>
+              {Array.from({ length: featured ? 9 : 7 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`${
+                    featured ? 'h-4 w-2' : 'h-3.5 w-1.5'
+                  } rounded-full border border-zinc-400/70 bg-gradient-to-b from-zinc-200 to-zinc-600 shadow-sm`}
+                />
+              ))}
+            </div>
+            {/* Front Calendar Card */}
+            <div
+              className={`relative overflow-hidden rounded-sm bg-white p-[4px] shadow-[0_28px_60px_rgba(0,0,0,0.78)] ring-1 ring-white/25 ${
+                featured ? 'h-64 w-[186px] sm:h-[312px] sm:w-[224px]' : 'h-44 w-32'
+              }`}
+            >
+              <img
+                src={coverImage}
+                alt="2027 Desk Calendar"
+                className="h-full w-full object-cover"
+                loading="lazy"
               />
-            ))}
-          </div>
-          {/* Front Calendar Card */}
-          <div className="relative h-44 w-32 overflow-hidden rounded-sm bg-white p-[3px] shadow-[0_20px_40px_rgba(0,0,0,0.65)] ring-1 ring-white/20">
-            <img
-              src={coverImage}
-              alt="2027 Desk Calendar"
-              className="h-full w-full object-cover"
-              loading="lazy"
+            </div>
+            {/* Dark Easel Base Strip */}
+            <div
+              className={`-mt-1 rounded-b-md bg-gradient-to-b from-[#2f2924] to-[#191613] shadow-xl ring-1 ring-white/10 ${
+                featured ? 'h-5 w-[204px] sm:h-6 sm:w-[244px]' : 'h-4 w-36'
+              }`}
             />
           </div>
-          {/* Wooden/Kraft Easel Base Strip */}
-          <div className="-mt-1 h-4 w-36 rounded-b-sm bg-gradient-to-b from-[#2b2622] to-[#1a1714] shadow-md ring-1 ring-white/10" />
         </div>
-        <span className="absolute bottom-3 right-3 rounded-full border border-white/10 bg-black/50 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-widest text-[#e5a952] backdrop-blur-sm">
-          A5 Stand
+
+        <span className="absolute right-3.5 bottom-3.5 rounded-full border border-[#e5a952]/30 bg-black/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e5a952] backdrop-blur-sm">
+          A5 Tabletop Easel
         </span>
       </div>
     );
