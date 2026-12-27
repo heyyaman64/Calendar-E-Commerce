@@ -4,7 +4,7 @@ A fast, gallery-focused single-page e-commerce storefront for Deepak Kumar's **2
 
 - **No backend, no database, no login, no payment gateway fees**
 - **All 13 calendar pages** (Cover + Jan–Dec 2027) converted to lightweight **WebP** for instant loading on mobile networks
-- **Manual UPI checkout** with your static QR code, one-click UPI ID copy, mobile `upi://pay` deep link, and required 12-digit UTR number
+- **Manual UPI checkout** with your static QR code, one-click UPI ID copy, and mobile `upi://pay` deep link (customers attach their payment screenshot directly in WhatsApp)
 - **WhatsApp Order Confirmation** with generated Order ID (`CAL-2027-XXXX`) and clean pre-filled order message
 
 ---

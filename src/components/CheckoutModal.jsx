@@ -9,9 +9,7 @@ import {
   ShieldCheck,
   MessageCircle,
   QrCode,
-  HelpCircle,
-  ChevronDown,
-  ChevronUp,
+  ImagePlus,
   CheckCircle2,
   ExternalLink,
   AlertCircle,
@@ -64,7 +62,6 @@ const INITIAL_FORM = {
   city: '',
   state: '',
   pinCode: '',
-  utr: '',
 };
 
 function generateOrderId() {
@@ -90,7 +87,6 @@ export default function CheckoutModal({
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [qrFailed, setQrFailed] = useState(false);
-  const [showUtrHelp, setShowUtrHelp] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState(null);
 
   useEffect(() => {
@@ -119,7 +115,6 @@ export default function CheckoutModal({
     let cleaned = value;
     if (field === 'phone') cleaned = value.replace(/\D/g, '').slice(0, 10);
     if (field === 'pinCode') cleaned = value.replace(/\D/g, '').slice(0, 6);
-    if (field === 'utr') cleaned = value.replace(/\D/g, '').slice(0, 12);
 
     setForm((prev) => ({ ...prev, [field]: cleaned }));
     if (errors[field]) {
@@ -149,15 +144,6 @@ export default function CheckoutModal({
     }
     if (!/^\d{6}$/.test(form.pinCode.trim())) {
       next.pinCode = 'Enter a valid 6-digit PIN code.';
-    }
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const validatePayment = () => {
-    const next = {};
-    if (!/^\d{12}$/.test(form.utr.trim())) {
-      next.utr = 'Please enter the exact 12-digit UPI UTR / Reference number.';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -202,7 +188,7 @@ export default function CheckoutModal({
       `Hi! I just placed an order for the *${config.storeName}*`,
       ``,
       `*Order ID:* ${order.orderId}`,
-      `*UTR / Ref No:* ${order.utr}`,
+      `*Payment:* UPI (screenshot attached in this chat)`,
       ``,
       `*Items Ordered:*`,
       itemLines,
@@ -230,7 +216,6 @@ export default function CheckoutModal({
       setStep(1);
       return;
     }
-    if (!validatePayment()) return;
 
     const orderId = generateOrderId();
     const order = {
@@ -239,7 +224,6 @@ export default function CheckoutModal({
       subtotal,
       shippingFee,
       total,
-      utr: form.utr.trim(),
       customer: {
         fullName: form.fullName.trim(),
         email: form.email.trim(),
@@ -679,77 +663,15 @@ export default function CheckoutModal({
                 </div>
               </div>
 
-              {/* Required 12-digit UTR Field */}
-              <div className="rounded-2xl border border-white/10 bg-[#161920] p-4 sm:p-5">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <label
-                    htmlFor="utr-input"
-                    className="text-xs font-semibold uppercase tracking-[0.14em] text-[#f5f3ee]"
-                  >
-                    12-Digit UPI UTR / Ref Number *
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => setShowUtrHelp((v) => !v)}
-                    className="flex items-center gap-1 text-xs text-[#e5a952] hover:underline"
-                  >
-                    <HelpCircle className="h-3.5 w-3.5" />
-                    Where to find?
-                    {showUtrHelp ? (
-                      <ChevronUp className="h-3.5 w-3.5" />
-                    ) : (
-                      <ChevronDown className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                </div>
-
-                {showUtrHelp && (
-                  <div className="mb-3 rounded-xl border border-white/10 bg-[#0c0e12] p-3 text-xs leading-relaxed text-[#9ca0a8]">
-                    After completing the payment, open your UPI app&apos;s payment receipt and copy
-                    the <strong className="text-[#f5f3ee]">12-digit number</strong> labeled:
-                    <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
-                      <li>
-                        <strong className="text-[#f5f3ee]">Google Pay:</strong> UPI transaction ID
-                      </li>
-                      <li>
-                        <strong className="text-[#f5f3ee]">PhonePe:</strong> UTR (under Transaction
-                        Details)
-                      </li>
-                      <li>
-                        <strong className="text-[#f5f3ee]">Paytm:</strong> UPI Ref. No.
-                      </li>
-                    </ul>
-                  </div>
-                )}
-
-                <input
-                  id="utr-input"
-                  type="text"
-                  inputMode="numeric"
-                  value={form.utr}
-                  onChange={(e) => updateField('utr', e.target.value)}
-                  placeholder="Enter 12-digit UTR number (e.g. 436281940512)"
-                  className={`${inputClass('utr')} text-base font-medium tracking-[0.12em] tabular-nums`}
-                />
-                <div className="mt-1.5 flex items-center justify-between text-xs">
-                  {errors.utr ? (
-                    <span className="flex items-center gap-1 text-red-400">
-                      <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                      {errors.utr}
-                    </span>
-                  ) : (
-                    <span className="text-[#9ca0a8]">
-                      Used to verify your payment instantly on WhatsApp.
-                    </span>
-                  )}
-                  <span
-                    className={`shrink-0 tabular-nums ${
-                      form.utr.length === 12 ? 'text-emerald-400' : 'text-[#9ca0a8]'
-                    }`}
-                  >
-                    {form.utr.length}/12
-                  </span>
-                </div>
+              {/* Payment Screenshot Instruction Note */}
+              <div className="flex items-start gap-3 rounded-2xl border border-[#e5a952]/30 bg-[#e5a952]/10 p-4 text-sm leading-relaxed text-[#f5f3ee]">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#e5a952]/20 text-[#e5a952]">
+                  <ImagePlus className="h-4 w-4" />
+                </span>
+                <p className="text-[13px] sm:text-sm">
+                  After clicking Place Order, please attach your payment screenshot in the WhatsApp
+                  chat.
+                </p>
               </div>
 
               <button
@@ -784,11 +706,11 @@ export default function CheckoutModal({
               {/* Prominent Reminder */}
               <div className="mx-auto mt-4 max-w-md rounded-2xl border border-[#25D366]/35 bg-[#25D366]/10 p-4 text-sm text-[#e6f9ed]">
                 <p className="font-semibold text-[#6ee7a0]">
-                  One last step: press &ldquo;Send&rdquo; in WhatsApp!
+                  One last step: attach your screenshot &amp; press &ldquo;Send&rdquo;!
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#c9e9d5]">
-                  WhatsApp has opened in a new tab with your order &amp; UTR pre-filled. Your order
-                  is confirmed as soon as you hit <strong>Send</strong>.
+                  WhatsApp has opened in a new tab with your order pre-filled. Please attach your
+                  payment screenshot in the chat and hit <strong>Send</strong> to confirm.
                 </p>
               </div>
 
@@ -805,10 +727,10 @@ export default function CheckoutModal({
                   </div>
                   <div className="text-right">
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#9ca0a8]">
-                      UTR Reference
+                      Payment Method
                     </p>
-                    <p className="font-mono text-sm font-medium text-[#f5f3ee]">
-                      {confirmedOrder.utr}
+                    <p className="text-sm font-medium text-[#f5f3ee]">
+                      UPI Screenshot
                     </p>
                   </div>
                 </div>

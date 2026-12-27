@@ -881,8 +881,8 @@ export default function App() {
                 },
                 {
                   step: '02',
-                  title: 'Pay via UPI & Enter UTR',
-                  desc: 'Scan the QR or tap the UPI app link, then paste your 12-digit UTR number.',
+                  title: 'Pay via UPI',
+                  desc: 'Scan the QR or tap the UPI app link to complete your payment.',
                 },
                 {
                   step: '03',
