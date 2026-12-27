@@ -1,0 +1,58 @@
+# 2027 Photography Calendar Storefront
+
+A clean, gallery-focused single-page e-commerce storefront for Deepak Kumar's **2027 Calendar — A Year Through the Wild**, built with **React**, **Vite**, **Tailwind CSS**, and **Lucide React**.
+
+- **No backend, no database, no login, no payment gateway fees**
+- **All 13 calendar pages** (Cover + Jan–Dec 2027) extracted directly from your PDF
+- **Manual UPI checkout** with your static QR code, one-click UPI ID copy, mobile `upi://pay` deep link, and required 12-digit UTR number
+- **WhatsApp Order Confirmation** with generated Order ID (`CAL-2027-XXXX`) and clean pre-filled order message
+
+---
+
+## Quick Customization (Takes Seconds)
+
+Open [`src/App.jsx`](./src/App.jsx) and edit the **`CONFIG` object at the very top of the file**:
+
+- **`whatsappNumber`** → Set to `'7295988694'` (update anytime without `+91`).
+- **`upiId` & `upiPayeeName`** → Already pre-filled from your uploaded QR (`deepakanand215@okicici`, `Deepak Kumar`).
+- **`shippingFee`** → Currently `79` (₹79 flat shipping). Set to `0` for Free Shipping.
+- **`variants`** → Change calendar names, sizes, descriptions, or prices (`499`, `799`, `1199`).
+- **`email` & `instagramUrl`** → Pre-filled from your calendar cover (`deepakanand215@gmail.com`, `@_thedipakkr_`).
+
+### Replacing Images
+All images live inside `public/images/`:
+- **UPI QR Code:** Replace `public/images/upi-qr.jpg`
+- **Calendar Pages (Full Res):** `public/images/calendar/page-01.jpg` (Cover) through `page-13.jpg` (December)
+- **Gallery Thumbnails:** `public/images/thumbs/page-01.jpg` through `page-13.jpg`
+- **Hero Backdrop:** `public/images/hero-cover.jpg`
+
+---
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+---
+
+## Free Deployment (Vercel or Netlify)
+
+### Deploy on Vercel
+1. Push this project folder to a GitHub repository.
+2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import your repo.
+3. Framework preset is auto-detected as **Vite** (`npm run build`, output folder `dist`).
+4. Click **Deploy** — live in under 1 minute!
+
+### Deploy on Netlify
+1. Push this project folder to GitHub (or run `npm run build` locally).
+2. Go to [netlify.com](https://app.netlify.com) → **Add new site**:
+   - **GitHub:** Import repo (Build command: `npm run build`, Publish directory: `dist`).
+   - **Drag & Drop:** Drag the generated `dist/` folder straight onto Netlify Drop.
